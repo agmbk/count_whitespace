@@ -1,10 +1,15 @@
 pub fn count_whitespaces_std(s: &str) -> usize {
-    s.chars().filter(|&c|c == ' ').count()
+    s.chars().filter(|&c| c == ' ').count()
+}
+
+pub fn count_whitespaces_bytes(s: &str) -> usize {
+    // Bytes iterator skips the chars boundary check
+    s.bytes().filter(|&b| b == b' ').count()
 }
 
 #[cfg(test)]
 mod tests {
-    use crate::count_whitespaces_std;
+    use crate::{count_whitespaces_bytes, count_whitespaces_std};
 
     const TEST_STR: &str = "";
     const TEST_STR_3: &str = "I contains many whitespaces";
@@ -15,6 +20,15 @@ mod tests {
         assert_eq!(count, 0);
 
         let count = count_whitespaces_std(TEST_STR_3);
+        assert_eq!(count, 3);
+    }
+
+    #[test]
+    fn test_bytes() {
+        let count = count_whitespaces_bytes(TEST_STR);
+        assert_eq!(count, 0);
+
+        let count = count_whitespaces_bytes(TEST_STR_3);
         assert_eq!(count, 3);
     }
 }
