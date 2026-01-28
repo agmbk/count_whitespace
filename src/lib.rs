@@ -18,9 +18,37 @@ pub fn count_whitespaces_loop(s: &str) -> usize {
     count
 }
 
+pub fn count_whitespaces_chunk(s: &str) -> usize {
+    const BYTES: usize = 32;
+
+    let mut count = 0;
+    let bytes = s.as_bytes();
+    // 256 bits chunks processing. Hints the compiler to use vectorization.
+    let (prefix, chunks, suffix) = unsafe { bytes.align_to::<[u8; BYTES]>() };
+
+    for &b in prefix {
+        count += (b == b' ') as usize;
+    }
+
+    for bytes in chunks {
+        for &b in bytes {
+            count += (b == b' ') as usize;
+        }
+    }
+
+    for &b in suffix {
+        count += (b == b' ') as usize;
+    }
+
+    count
+}
+
 #[cfg(test)]
 mod tests {
-    use crate::{count_whitespaces_bytes, count_whitespaces_loop, count_whitespaces_std};
+    use crate::{
+        count_whitespaces_bytes, count_whitespaces_chunk, count_whitespaces_loop,
+        count_whitespaces_std,
+    };
 
     const TEST_STR: &str = "";
     const TEST_STR_3: &str = "I contains many whitespaces";
@@ -49,6 +77,15 @@ mod tests {
         assert_eq!(count, 0);
 
         let count = count_whitespaces_loop(TEST_STR_3);
+        assert_eq!(count, 3);
+    }
+
+    #[test]
+    fn test_chunk() {
+        let count = count_whitespaces_chunk(TEST_STR);
+        assert_eq!(count, 0);
+
+        let count = count_whitespaces_chunk(TEST_STR_3);
         assert_eq!(count, 3);
     }
 }

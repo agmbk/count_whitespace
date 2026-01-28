@@ -2,7 +2,7 @@
 extern crate test;
 
 use count_whitespace::{
-    count_whitespaces_bytes, count_whitespaces_loop, count_whitespaces_std,
+    count_whitespaces_bytes, count_whitespaces_chunk, count_whitespaces_loop, count_whitespaces_std,
 };
 use std::hint::black_box;
 use test::Bencher;
@@ -27,5 +27,12 @@ fn bench_bytes(b: &mut Bencher) {
 fn bench_loop(b: &mut Bencher) {
     b.iter(|| {
         black_box(count_whitespaces_loop(black_box(BENCH_STR)));
+    });
+}
+
+#[bench]
+fn bench_chunk(b: &mut Bencher) {
+    b.iter(|| {
+        black_box(count_whitespaces_chunk(black_box(BENCH_STR)));
     });
 }
