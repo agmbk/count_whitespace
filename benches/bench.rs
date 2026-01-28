@@ -1,0 +1,17 @@
+#![feature(test)]
+extern crate test;
+
+use count_whitespace::{
+    count_whitespaces_std,
+};
+use std::hint::black_box;
+use test::Bencher;
+
+const BENCH_STR: &str = "Hello world!";
+
+#[bench]
+fn bench_std(b: &mut Bencher) {
+    b.iter(|| {
+        black_box(count_whitespaces_std(black_box(BENCH_STR)));
+    });
+}
