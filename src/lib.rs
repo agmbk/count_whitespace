@@ -7,9 +7,20 @@ pub fn count_whitespaces_bytes(s: &str) -> usize {
     s.bytes().filter(|&b| b == b' ').count()
 }
 
+pub fn count_whitespaces_loop(s: &str) -> usize {
+    let mut count = 0;
+
+    // Explicit loop
+    for b in s.bytes() {
+        count += (b == b' ') as usize
+    }
+
+    count
+}
+
 #[cfg(test)]
 mod tests {
-    use crate::{count_whitespaces_bytes, count_whitespaces_std};
+    use crate::{count_whitespaces_bytes, count_whitespaces_loop, count_whitespaces_std};
 
     const TEST_STR: &str = "";
     const TEST_STR_3: &str = "I contains many whitespaces";
@@ -29,6 +40,15 @@ mod tests {
         assert_eq!(count, 0);
 
         let count = count_whitespaces_bytes(TEST_STR_3);
+        assert_eq!(count, 3);
+    }
+
+    #[test]
+    fn test_loop() {
+        let count = count_whitespaces_loop(TEST_STR);
+        assert_eq!(count, 0);
+
+        let count = count_whitespaces_loop(TEST_STR_3);
         assert_eq!(count, 3);
     }
 }
