@@ -89,15 +89,27 @@ mod tests {
     };
 
     const TEST_STR: &str = "";
+    const TEST_STR_0: &str = "\0";
     const TEST_STR_3: &str = "I contains many whitespaces";
+    const TEST_STR_6: &str = "\0🦀\0 🦀\0 \0🦀\0 🦀\0 \0🦀\0 🦀\0 \0🦀";
+    const TEST_STR_256: &str = unsafe { str::from_utf8_unchecked(&[{ b' ' }; 256]) };
 
     #[test]
     fn test_std() {
         let count = count_whitespaces_std(TEST_STR);
         assert_eq!(count, 0);
 
+        let count = count_whitespaces_std(TEST_STR_0);
+        assert_eq!(count, 0);
+
         let count = count_whitespaces_std(TEST_STR_3);
         assert_eq!(count, 3);
+
+        let count = count_whitespaces_std(TEST_STR_6);
+        assert_eq!(count, 6);
+
+        let count = count_whitespaces_std(TEST_STR_256);
+        assert_eq!(count, 256);
     }
 
     #[test]
@@ -105,8 +117,17 @@ mod tests {
         let count = count_whitespaces_bytes(TEST_STR);
         assert_eq!(count, 0);
 
+        let count = count_whitespaces_bytes(TEST_STR_0);
+        assert_eq!(count, 0);
+
         let count = count_whitespaces_bytes(TEST_STR_3);
         assert_eq!(count, 3);
+
+        let count = count_whitespaces_bytes(TEST_STR_6);
+        assert_eq!(count, 6);
+
+        let count = count_whitespaces_bytes(TEST_STR_256);
+        assert_eq!(count, 256);
     }
 
     #[test]
@@ -114,8 +135,17 @@ mod tests {
         let count = count_whitespaces_loop(TEST_STR);
         assert_eq!(count, 0);
 
+        let count = count_whitespaces_loop(TEST_STR_0);
+        assert_eq!(count, 0);
+
         let count = count_whitespaces_loop(TEST_STR_3);
         assert_eq!(count, 3);
+
+        let count = count_whitespaces_loop(TEST_STR_6);
+        assert_eq!(count, 6);
+
+        let count = count_whitespaces_loop(TEST_STR_256);
+        assert_eq!(count, 256);
     }
 
     #[test]
@@ -123,8 +153,17 @@ mod tests {
         let count = count_whitespaces_chunk(TEST_STR);
         assert_eq!(count, 0);
 
+        let count = count_whitespaces_chunk(TEST_STR_0);
+        assert_eq!(count, 0);
+
         let count = count_whitespaces_chunk(TEST_STR_3);
         assert_eq!(count, 3);
+
+        let count = count_whitespaces_chunk(TEST_STR_6);
+        assert_eq!(count, 6);
+
+        let count = count_whitespaces_chunk(TEST_STR_256);
+        assert_eq!(count, 256);
     }
 
     #[test]
@@ -133,8 +172,17 @@ mod tests {
             let count = unsafe { count_whitespaces_avx2(TEST_STR) };
             assert_eq!(count, 0);
 
+            let count = unsafe { count_whitespaces_avx2(TEST_STR_0) };
+            assert_eq!(count, 0);
+
             let count = unsafe { count_whitespaces_avx2(TEST_STR_3) };
             assert_eq!(count, 3);
+
+            let count = unsafe { count_whitespaces_avx2(TEST_STR_6) };
+            assert_eq!(count, 6);
+
+            let count = unsafe { count_whitespaces_avx2(TEST_STR_256) };
+            assert_eq!(count, 256);
         }
     }
 }
